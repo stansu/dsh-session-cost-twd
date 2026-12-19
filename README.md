@@ -1,5 +1,7 @@
 # dsh-session-cost-twd
 
+> 🌐 English | [繁體中文](README.zh-TW.md)
+
 Two small pills under the DSH composer:
 
 ```
@@ -50,6 +52,17 @@ If your account is billed in **CNY**, the numbers are wrong by roughly the excha
 - The pill totals **this session from its first turn to now** — per turn, never across sessions.
 - Only loaded turns are priced in the breakdown. When DSH has not loaded the whole log, the difference is added as an estimate at the current price band and the panel says so.
 - Turning the plugin off or uninstalling it removes both pills and the route; nothing is written outside `localStorage`.
+
+## Tests and verification
+
+There is no automated test suite (the plugin depends on the DSH Host and client runtime). Manual verification:
+
+1. Install the bundle, enable it, and **restart DSH completely**.
+2. Confirm both pills appear under the composer and the spend pill updates after each turn.
+3. Open the spend panel, change model/exchange rate, and confirm the estimate and balance conversion update.
+4. Press **Refresh** in the balance panel and confirm the last-read time updates.
+5. Sign in with an API-key-only setup and confirm the balance pill stays hidden while the spend pill still works.
+6. Turn the plugin off and confirm both pills and the route disappear.
 
 ## License
 
